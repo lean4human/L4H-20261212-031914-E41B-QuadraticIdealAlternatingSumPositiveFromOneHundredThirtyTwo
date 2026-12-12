@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031914-E41B-QuadraticIdealAlternatingSumPositiveFromOneHundredThirtyTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K=\\mathbb{Q}(\\sqrt{-2})$. For each real cutoff $x$, define\n$$\nS_K(x)=\\sum_{\\substack{0\\ne A\\subseteq\\mathcal O_K\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)},\n$$\nwhere the sum runs over nonzero integral ideals of the ring of integers $\\mathcal O_K$. Does\n$$\nS_K(x)>0\n$$\nhold for every real $x\\ge 132$?",
+          "title": "Sun’s positivity hypothesis for ideal sums in the quadratic field of discriminant minus eight",
+          "value": "This case asks for a precise sign of the sum over ideals at every real cutoff from the stated threshold onward. It tests whether the parity of the ideal norm agrees more often with the parity of the number of prime ideal factors, counted with multiplicity."
+        },
+        "zh": {
+          "statement": "令 $K=\\mathbb{Q}(\\sqrt{-2})$。对每个实数截点 $x$，定义\n$$\nS_K(x)=\\sum_{\\substack{0\\ne A\\subseteq\\mathcal O_K\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)},\n$$\n其中求和遍及整数环 $\\mathcal O_K$ 的非零整理想。是否对每个实数 $x\\ge 132$ 都有\n$$\nS_K(x)>0\n$$\n？",
+          "title": "孙智伟关于判别式为负八的二次域中理想交错和的正性假设",
+          "value": "这项特例要求确定从给定阈值起每个实数截点上的理想交错和符号。正值表示理想范数与按重数计的素理想因子数同奇偶的理想占多数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Printed page eight of the author's thirteenth arXiv version, Hypothesis One dot Two, the second explicit case in the final sentence.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun defined the ideal sum and proposed this explicit threshold based on computation. The cited passage gives the statement of the hypothesis.",
+        "revision": "aced78499889d94e3d67299ac67c20e7c0b2528d",
+        "sha256": "2eeea2061cf7bf492899813e0ab9354a95af4c39d86fe5a8e70c06ff0263c681"
+      },
+      "state": "preparing",
+      "target_digest": "ac05dd259e51bee2dee94375daa7b9d787ba50bb3a2323908f13437f1ed2aa77"
+    }
+  }
 }
