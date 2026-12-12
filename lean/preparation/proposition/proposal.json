@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K=\\mathbb{Q}(\\sqrt{-2})$. For each real cutoff $x$, define",
+      "id": "quadratic-field",
+      "lean_fragment": "if p = 2 then\n            (-1 : ℤ) ^ e\n          else if p % 8 = 1 ∨ p % 8 = 3 then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonzero integral ideal $A$, its absolute ideal norm is $N(A)=\\lvert\\mathcal O_K/A\\rvert$.",
+      "id": "ideal-norm-and-range",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊) (fun n =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $A=\\prod_{j=1}^{r}\\mathfrak p_j^{e_j}$ is its factorization into powers of distinct prime ideals, set $\\Omega(A)=\\sum_{j=1}^{r} e_j$.",
+      "id": "prime-ideal-multiplicity",
+      "lean_fragment": "let e := n.factorization p\n          if p = 2 then\n            (-1 : ℤ) ^ e\n          else if p % 8 = 1 ∨ p % 8 = 3 then\n            (-1 : ℤ) ^ e * ((e : ℤ) + 1)\n          else if e % 2 = 0 then\n            (-1 : ℤ) ^ (e / 2)\n          else\n            0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_K(x)=\\sum_{\\substack{0\\ne A\\subseteq\\mathcal O_K\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)},\n$$\nwhere the sum runs over nonzero integral ideals of the ring of integers $\\mathcal O_K$.",
+      "id": "signed-ideal-sum",
+      "lean_fragment": "(-1 : ℤ) ^ n * Finset.prod n.primeFactors (fun p =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The unit ideal has $N(\\mathcal O_K)=1$ and $\\Omega(\\mathcal O_K)=0$.",
+      "id": "unit-ideal",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊) (fun n =>\n        (-1 : ℤ) ^ n * Finset.prod n.primeFactors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n$$\nS_K(x)>0\n$$\nhold for every real $x\\ge 132$?",
+      "id": "universal-strict-positivity",
+      "lean_fragment": "∀ x : ℝ, (132 : ℝ) ≤ x →\n    (0 : ℤ) <\n      Finset.sum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aced78499889d94e3d67299ac67c20e7c0b2528d",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the fixed-field assertion as an integer sum grouped by absolute ideal norm. The quadratic prime splitting law gives the signed count for each prime power, and the natural floor preserves the real cutoff.",
+      "credit": "Zhi-Wei Sun proposed this threshold in the second explicit case of Hypothesis One dot Two in the thirteenth arXiv version of On a Pair of Zeta Functions, dated October twentieth, two thousand sixteen.",
+      "motivation": "Sun extended an alternating parity sum from rational integers to ideals in number fields. This explicit case asks whether ideals whose norm and total prime ideal multiplicity have the same parity predominate at every real cutoff from one hundred thirty-two onward.",
+      "statement": "Let $K=\\mathbb{Q}(\\sqrt{-2})$. For each real cutoff $x$, define\n$$\nS_K(x)=\\sum_{\\substack{0\\ne A\\subseteq\\mathcal O_K\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)},\n$$\nwhere the sum runs over nonzero integral ideals of the ring of integers $\\mathcal O_K$. Does\n$$\nS_K(x)>0\n$$\nhold for every real $x\\ge 132$?",
+      "title": "Sun’s positivity hypothesis for ideal sums in the quadratic field of discriminant minus eight"
+    },
+    "zh": {
+      "contribution": "形式化目标按绝对理想范数归并整数权重，用该二次域的素数分解规律给出每个素数幂的带符号计数，并以自然数下取整保留实数截断的含等号边界。",
+      "credit": "孙智伟在《一对泽塔函数》二〇一六年十月二十日的作者第十三版中，作为假设一点二的第二个显式特例提出这一阈值。",
+      "motivation": "孙智伟将有理整数上的奇偶交错和推广到数域中的理想。本特例询问，从一百三十二起的每个实数截点上，范数与素理想因子总重数同奇偶的理想是否始终占多数。",
+      "statement": "令 $K=\\mathbb{Q}(\\sqrt{-2})$。对每个实数截点 $x$，定义\n$$\nS_K(x)=\\sum_{\\substack{0\\ne A\\subseteq\\mathcal O_K\\\\N(A)\\le x}}(-1)^{N(A)-\\Omega(A)},\n$$\n其中求和遍及整数环 $\\mathcal O_K$ 的非零整理想。是否对每个实数 $x\\ge 132$ 都有\n$$\nS_K(x)>0\n$$\n？",
+      "title": "孙智伟关于判别式为负八的二次域中理想交错和的正性假设"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031914-E41B-QuadraticIdealAlternatingSumPositiveFromOneHundredThirtyTwo",
+  "review_scope": {
+    "boundary_cases": "Both the lower cutoff and a norm equal to the cutoff are included. Norm one includes the unit ideal, and the source sum excludes the zero ideal.",
+    "correspondence": {
+      "conclusion": "At every admissible real cutoff the signed integer sum is strictly greater than zero.",
+      "correspondence": "Grouping ideals by norm gives the finite sum in the target. The outer sign accounts for norm parity and the local product gives the signed count for prime powers.",
+      "definitions": "The source sums over nonzero integral ideals by absolute norm and counts prime ideal factors with multiplicity. The Lean target groups the corresponding signed contributions by norm.",
+      "hypotheses": "The field is fixed and the real cutoff has an inclusive lower bound of one hundred thirty-two.",
+      "reviewer": "site-review-Us5l_6JTfGq6ODZcqqAWAojBuMAdCFa_q-b2FVphDx0",
+      "scope": "The second explicit case of Hypothesis One dot Two asserts the fixed threshold for this field. The Gaussian field has a different threshold, and the general assertion asks for eventual positivity.",
+      "source_statement": "The final sentence on printed page eight gives the fixed quadratic field generated by the square root of negative two and asserts strict positivity at all cutoffs from one hundred thirty-two onward."
+    },
+    "dependencies": "The correspondence uses unique prime ideal factorization, multiplicativity of absolute ideal norm, the quadratic splitting criterion for discriminant negative eight, and the natural floor to compare integer norms with a real cutoff.",
+    "domains": "The outer domain is real, norm indices are positive natural numbers, and signed contributions and their sum are integers.",
+    "nonvacuity": "The real cutoff one hundred thirty-two satisfies the premise, and its set of eligible ideals contains the unit ideal.",
+    "preparer": "site-publication-aced78499889d94e3d67299ac67c20e7c0b2528d",
+    "reviewer": "site-review-Us5l_6JTfGq6ODZcqqAWAojBuMAdCFa_q-b2FVphDx0",
+    "source_sha256": "2eeea2061cf7bf492899813e0ab9354a95af4c39d86fe5a8e70c06ff0263c681",
+    "target_digest": "ac05dd259e51bee2dee94375daa7b9d787ba50bb3a2323908f13437f1ed2aa77"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Printed page eight of the author's thirteenth arXiv version, Hypothesis One dot Two, the second explicit case in the final sentence.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun defined the ideal sum and proposed this explicit threshold based on computation. The cited passage gives the statement of the hypothesis.",
+    "revision": "aced78499889d94e3d67299ac67c20e7c0b2528d",
+    "sha256": "2eeea2061cf7bf492899813e0ab9354a95af4c39d86fe5a8e70c06ff0263c681"
+  },
+  "source_digest": "2eeea2061cf7bf492899813e0ab9354a95af4c39d86fe5a8e70c06ff0263c681",
+  "sources": {
+    "README.md": {
+      "sha256": "2eeea2061cf7bf492899813e0ab9354a95af4c39d86fe5a8e70c06ff0263c681"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (132 : ℝ) ≤ x →\n    (0 : ℤ) <\n      Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊) (fun n =>\n        (-1 : ℤ) ^ n * Finset.prod n.primeFactors (fun p =>\n          let e := n.factorization p\n          if p = 2 then\n            (-1 : ℤ) ^ e\n          else if p % 8 = 1 ∨ p % 8 = 3 then\n            (-1 : ℤ) ^ e * ((e : ℤ) + 1)\n          else if e % 2 = 0 then\n            (-1 : ℤ) ^ (e / 2)\n          else\n            0))\n",
+    "state": "preparing",
+    "target_digest": "ac05dd259e51bee2dee94375daa7b9d787ba50bb3a2323908f13437f1ed2aa77"
+  },
+  "target_id": "proposition"
+}
